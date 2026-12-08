@@ -1,0 +1,10 @@
+{
+ "image": "ghcr.io/mll-lab-nu/efe:witnessbench-files-0.1.0@sha256:029945528c6ba325127d72fce82cb9bf667d2779c7c8454535974bfa10597237",
+ "source": "game_first_exam/benchmarks/witnessbench",
+ "files": {
+  "adapter.py": "5e08d038a8991f7ac583a34627f4ecb250d9b43c096cb75563d33643ebee1a9e",
+  "instance_schema.py": "78933187cc35f96d50ad6ed0d186832696689512d26de940c8181202b025cf39",
+  "metric_rules.py": "8c47a9fa6b2cd06afc79314fd101d3389ed5261ee7cd511006c8115dc557eca5",
+  "requirements.txt": "44953451b4ce656759e873bd8dca9a465243432e714d337149e358182b75ac5e"
+ }
+}

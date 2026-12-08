@@ -1,0 +1,45 @@
+schema_version = "game-suite/2.1"
+version = "0.1.0"
+tier = "development"
+name = "games-witnessbench-v0.1.0"
+files_images = ["connection-files", "game-files", "witnessbench-files"]
+
+[[tasks]]
+name = "witnessbench-tw08-i01-standard"
+benchmark = "witnessbench"
+family = "tw"
+
+[[tasks]]
+name = "witnessbench-tw11-i01-standard"
+benchmark = "witnessbench"
+family = "tw"
+
+[[tasks]]
+name = "witnessbench-tw12-i01-standard"
+benchmark = "witnessbench"
+family = "tw"
+
+[[tasks]]
+name = "witnessbench-tw13-i01-standard"
+benchmark = "witnessbench"
+family = "tw"
+
+[[tasks]]
+name = "witnessbench-fv01-i01-standard"
+benchmark = "witnessbench"
+family = "fv"
+
+[[tasks]]
+name = "witnessbench-fv02-i01-standard"
+benchmark = "witnessbench"
+family = "fv"
+
+[[tasks]]
+name = "witnessbench-fv03-i01-standard"
+benchmark = "witnessbench"
+family = "fv"
+
+[[tasks]]
+name = "witnessbench-fv04-i01-standard"
+benchmark = "witnessbench"
+family = "fv"
