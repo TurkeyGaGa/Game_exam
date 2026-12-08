@@ -70,6 +70,20 @@ class NativeSettings(unittest.TestCase):
                                         'ENABLE  PRINT   STATE OPTION', 'disable print state option',
                                         'restrict commands', 'look then north']:
                             self.assertIsNone(re.fullmatch(a.spec()['action_schema']['pattern'], command))
+                    elif BENCHMARK == 'witnessbench':
+                        ids = {n: i for i, n in enumerate(("RESET", "ACTION1", "ACTION2", "ACTION3", "ACTION4", "ACTION5"))}
+                        raw = m.LocalGameClient(m.make_game(cfg['game_id']))
+                        frame = raw.reset()
+                        levels = frame.levels_completed
+                        for action in json.loads((task/'solution/actions.json').read_text()):
+                            frame = raw.step(ids[action])
+                            transition = a.step(action)
+                            self.assertEqual(transition.reward, float(max(0, frame.levels_completed - levels)))
+                            self.assertEqual(a.state.levels_completed, frame.levels_completed)
+                            levels = frame.levels_completed
+                        self.assertTrue(frame.won)
+                        self.assertEqual(set(a.observe()), {'board', 'progress', 'won'})
+                        self.assertEqual(a.metrics()['won'], 1)
                     else:
                         raw = m.baba.make(cfg['env_id']); raw.reset(seed=cfg['seed'])
                         self.assertEqual((raw.max_steps, a.env.max_steps), (100, 100))

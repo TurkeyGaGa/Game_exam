@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        benchmark: [common, minigrid, crafter, textworld, babaisai, minihack, gamedojo]
+        benchmark: [common, minigrid, crafter, textworld, babaisai, minihack, gamedojo, witnessbench]
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}

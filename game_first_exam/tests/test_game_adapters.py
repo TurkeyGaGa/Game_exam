@@ -31,6 +31,21 @@ def module(name, filename):
 class NativeAdapters(unittest.TestCase):
     def construct(self, module, instance, assets):
         # Observe the native reset, rather than trusting a self-reported initialization counter.
+        if BENCHMARK == 'witnessbench':
+            created = [0]
+            original = module.LocalGameClient
+
+            class Guarded(original):
+                def reset(self):
+                    created[0] += 1
+                    if created[0] > 1:
+                        raise AssertionError("environment was reset more than once")
+                    return super().reset()
+
+            with patch.object(module, "LocalGameClient", Guarded):
+                adapter = module.Adapter(instance, assets)
+            self.assertEqual(created[0], 1)
+            return adapter
         owner, name = {"minihack": (getattr(module, "gym", None), "make"),
                        "minigrid": (getattr(module, "gym", None), "make"),
                        "babaisai": (getattr(module, "baba", None), "make"),
