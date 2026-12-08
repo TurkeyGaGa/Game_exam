@@ -1,0 +1,10 @@
+{
+ "image": "ghcr.io/mll-lab-nu/efe:videogamebench-files-0.1.0@sha256:d4490c37dc62f06714e87cd5345306055e8b6d481bf775c434fe9dace7737258",
+ "source": "game_first_exam/benchmarks/videogamebench",
+ "files": {
+  "adapter.py": "3bc4b5336374a7dace4477ba299d5ef746d4a87bfa81aec73cc9f62f40b98e3f",
+  "instance_schema.py": "1c41944543d5bdb4378dd8f8da8e06df1c1774e25718c0b2ea0613e2b6502a1c",
+  "metric_rules.py": "95649bea8b4951f8249ddf0ebc81ef3c26c10fb3b101b88d953af855a9dd3cb0",
+  "requirements.txt": "29a5e3b586aaff2490029e3603fb2a7367fc87516fbdbacff477af83b9becf56"
+ }
+}

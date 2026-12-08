@@ -1,0 +1,15 @@
+schema_version = "game-suite/2.1"
+version = "0.1.0"
+tier = "development"
+name = "games-videogamebench-v0.1.0"
+files_images = ["connection-files", "game-files", "videogamebench-files"]
+
+[[tasks]]
+name = "videogamebench-incredible-machine-i01-standard"
+benchmark = "videogamebench"
+family = "puzzle"
+
+[[tasks]]
+name = "videogamebench-nfs-i01-standard"
+benchmark = "videogamebench"
+family = "racing"

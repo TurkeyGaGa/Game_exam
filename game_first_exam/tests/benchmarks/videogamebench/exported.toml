@@ -1,0 +1,12 @@
+[protocols]
+standard = ["game-standard/2.2"]
+
+[[tasks]]
+name = "videogamebench-incredible-machine-i01-standard"
+source_task = "incredible-machine"
+protocol = "game-standard/2.2"
+
+[[tasks]]
+name = "videogamebench-nfs-i01-standard"
+source_task = "nfs"
+protocol = "game-standard/2.2"
